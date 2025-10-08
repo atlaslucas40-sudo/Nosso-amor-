@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Amor 💖</title>
+<style>
+  body {
+    font-family: 'Cursive', Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffe6e6, #ffb6c1);
+    color: #800000;
+    text-align: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+  }
+
+  #contador {
+    font-size: 1.5em;
+    margin: 20px 0;
+  }
+
+  .bloco {
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+
+  .bloco:hover {
+    transform: scale(1.03);
+  }
+
+  p {
+    font-size: 1.2em;
+    margin: 10px 0;
+  }
+
+  .carousel {
+    position: relative;
+    max-width: 400px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .carousel img {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.7);
+    border: none;
+    font-size: 1.5em;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+
+  #prev { left: 10px; }
+  #next { right: 10px; }
+
+  .heart {
+    position: fixed;
+    transform: rotate(45deg);
+    pointer-events: none;
+    animation: fade 1s forwards;
+  }
+
+  @keyframes fade {
+    0% {opacity:1; transform: rotate(45deg) scale(1);}
+    100% {opacity:0; transform: rotate(45deg) scale(2);}
+  }
+
+  #tocarMusica {
+    background-color: #ff69b4;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Nosso Amor 💖</h1>
+<div id="contador"></div>
+
+<button id="tocarMusica">💖 Tocar Nossa Música 💖</button>
+<audio id="musica" loop>
+  <source src="musica/musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="carousel">
+  <div class="carousel-track">
+    <img src="imagens/foto1.jpg" alt="Nosso momento 1">
+    <img src="imagens/foto2.jpg" alt="Nosso momento 2">
+    <img src="imagens/foto3.jpg" alt="Nosso momento 3">
+    <img src="imagens/foto4.jpg" alt="Nosso momento 4">
+    <img src="imagens/foto5.jpg" alt="Nosso momento 5">
+    <img src="imagens/foto6.jpg" alt="Nosso momento 6">
+    <img src="imagens/foto7.jpg" alt="Nosso momento 7">
+    <img src="imagens/foto8.jpg" alt="Nosso momento 8">
+    <img src="imagens/foto9.jpg" alt="Nosso momento 9">
+    <img src="imagens/foto10.jpg" alt="Nosso momento 10">
+  </div>
+  <button id="prev">⬅️</button>
+  <button id="next">➡️</button>
+</div>
+
+<div class="bloco">
+  <p>Desde <strong>07/09/2024</strong>, cada dia com você é especial! 💞</p>
+</div>
+
+<div class="bloco">
+  <p>Lembrando de todos os nossos momentos juntos… e que venham muitos mais! ❤️</p>
+</div>
+
+<div class="bloco">
+  <p>Você é meu amor, minha alegria e meu tudo. 🌹</p>
+</div>
+
+<script>
+  // Contador atualizado corretamente
+  function atualizarContador() {
+    const inicio = new Date("2024-09-07T00:00:00");
+    const agora = new Date();
+
+    let anos = agora.getFullYear() - inicio.getFullYear();
+    let meses = agora.getMonth() - inicio.getMonth();
+    let dias = agora.getDate() - inicio.getDate();
+
+    if (dias < 0) {
+      meses--;
+      const ultimoMes = new Date(agora.getFullYear(), agora.getMonth(), 0);
+      dias += ultimoMes.getDate();
+    }
+
+    if (meses < 0) {
+      anos--;
+      meses += 12;
+    }
+
+    document.getElementById("contador").innerText =
+      `Estamos juntos há ${anos} anos, ${meses} meses e ${dias} dias 💖`;
+  }
+
+  atualizarContador();
+  setInterval(atualizarContador, 1000);
+
+  // Carrossel automático
+  const track = document.querySelector('.carousel-track');
+  let index = 0;
+
+  function mostrarSlide(i) {
+    track.style.transform = `translateX(-${i * 100}%)`;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => {
+    index = (index - 1 + track.children.length) % track.children.length;
+    mostrarSlide(index);
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    index = (index + 1) % track.children.length;
+    mostrarSlide(index);
+  });
+
+  setInterval(() => {
+    index = (index + 1) % track.children.length;
+    mostrarSlide(index);
+  }, 3000);
+
+  // Efeito corações
+  document.body.addEventListener('click', (e) => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = e.clientX + 'px';
+    heart.style.top = e.clientY + 'px';
+    heart.style.background = `hsl(${Math.random()*360}, 100%, 70%)`;
+    const tamanho = 10 + Math.random()*20;
+    heart.style.width = heart.style.height = `${tamanho}px`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  });
+
+  // Botão música
+  const botao = document.getElementById('tocarMusica');
+  const musica = document.getElementById('musica');
+
+  botao.addEventListener('click', () => {
+    musica.play();
+    botao.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
